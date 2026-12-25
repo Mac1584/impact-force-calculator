@@ -1,31 +1,32 @@
-# Camel Collision Calculator v2.01
+# Camel Collision Calculator v2.1
 
-Waypoint Utility Web edition · **STATUS: STABLE**
+Inwood Tech Web Tools · **Stable**
 
-A complete, responsive static site for GitHub Pages. No build step, API key, or external assets are required. Open `index.html` directly for local use; clipboard copying is most reliable on the published HTTPS site or a local web server.
+A responsive, static GitHub Pages calculator with no build step, API key, or external service. Open `index.html` or serve the repository over HTTP; copying works best with HTTPS or localhost.
 
-## Files
+## What's new in 2.1
 
-- `index.html` — calculator controls, results, explanatory formulas, sources, version, and status.
-- `script.js` — the original calculator behavior, preserved without changes.
-- `waypoint.css` — the shared Waypoint Utility Web theme.
-- `styles.css` — this calculator's responsive layout.
-- `camel.svg` — the local line-art collision diagram.
-- `.nojekyll` — tells GitHub Pages to serve this static site directly.
+- Plain-English collision description and example button. A conservative, rule-based interpreter runs entirely in the browser and fills recognizable measurements; it is not an unrestricted language model. Unspecified collision conditions are retained and identified. Ambiguous or unsupported descriptions should be entered manually.
+- Every field accepts numbers with supported units; canonical conversions are visible next to the field. Bare numbers continue to mean kg, km/h, seconds, meters, and a 0–1 restitution ratio in that order.
+- Side-by-side setup and impact estimate, force in N and lbf, closing speed in km/h and mph, and a force-magnitude benchmark. Responsive navigation and layout, accessible field labels, and validation feedback.
+- Original collision equations, default scenario, copyable summary, canonical share URLs, energy and momentum values, references, and WebMCP configuration retained. The model is educational; neither average estimate predicts peak force or injury.
 
-## Upload to GitHub Pages
+## Deploy
 
-1. Extract the ZIP. In your `impact-force-calculator` repository, choose **Add file → Upload files**.
-2. Upload the extracted files into the repository's top level, including `index.html`, both CSS files, `script.js`, and `camel.svg`. Upload the files themselves, not the ZIP or an enclosing folder. Commit the upload.
-3. In **Settings → Pages**, choose **Deploy from a branch**, then `main` and **/ (root)**. Save and use the **Visit site** link when publication finishes.
-4. Future updates use the same filenames and location.
+GitHub Pages deploys from `main` at repository root. Keep the CSS, `script.js`, `units.js`, and `camel.svg` together. The calculation logic is in `script.js`; `units.js` handles unit parsing and the local description interpreter.
 
-## Preserved behavior
+## Reusable regression battery
 
-The seven live inputs, numeric validation, reset, shareable summary and parameter links, force/energy/momentum outputs, Earth-weight benchmarks, and optional WebMCP `configure_collision` integration are retained. Defaults remain 450 kg at 5.8 km/h and 550 kg at 5.3 km/h, restitution 0.2, duration 0.15 s, and compression 0.4 m.
+15 deterministic, browser-based cases cover the original baseline, zero motion, inelastic and elastic collisions, momentum, mixed units, plain-language parsing and ambiguity, invalid values, reset, clipboard/share URLs, and responsive accessibility checks.
 
-The model is an isolated, one-dimensional collision. Average contact force is impulse divided by contact time; the compression estimate is relative-motion energy divided by compression distance. Neither predicts peak force. The site retains the original educational-use explanation.
+From the repository root, using Python 3.10 or newer:
 
-## Source and verification
+```sh
+pip install playwright
+python -m playwright install chromium
+python tests/regression.py
+```
 
-Based on [Mac1584/impact-force-calculator](https://github.com/Mac1584/impact-force-calculator), branch `main`. This edition changes presentation and local diagram assets; `script.js` is byte-for-byte unchanged. Checked locally against the original for defaults, changed inputs, elastic and stationary scenarios, invalid-input handling, reset, query restoration, summary copying, keyboard access, and mobile layout.
+The script starts its own temporary local server, reports each case, and exits nonzero if any test fails. To run against production: `python tests/regression.py --url https://mac1584.github.io/impact-force-calculator/`. Set `CHROMIUM_EXECUTABLE` if needed to use a preinstalled Chromium.
+
+All inputs are test data. No service is required to interpret descriptions. 

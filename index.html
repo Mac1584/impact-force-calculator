@@ -4,77 +4,69 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#193b58">
-  <meta name="description" content="Explore a head-on collision with Pat's impact-force calculator. Change mass, speed, restitution, impact time, and deformation to see what the estimates mean.">
-  <title>Camel Collision Calculator v2.01 | Waypoint Utility Web</title>
+  <meta name="description" content="Explore a head-on collision in plain English or enter mass, speed, duration, and compression in your preferred units.">
+  <title>Camel Collision Calculator v2.1 | Inwood Tech</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000080'/%3E%3Cpath d='M8 32h20m-7-7 7 7-7 7m35-7H36m7-7-7 7 7 7' fill='none' stroke='white' stroke-width='5' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="waypoint.css">
-  <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="waypoint.css?v=2.1">
+  <link rel="stylesheet" href="styles.css?v=2.1">
+  <script src="units.js?v=2.1" defer></script>
+  <script src="script.js?v=2.1" defer></script>
 </head>
 <body>
   <a class="wuw-skip" href="#calculator">Skip to calculator</a>
-  <header class="wuw-header">
-    <div class="wuw-header-inner">
-      <div><div class="wuw-brand"><svg class="wuw-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h6M5 6l4 4-4 4m13-4h-6m3-4-4 4 4 4"/></svg> WAYPOINT UTILITY WEB</div><h1 class="wuw-title">Camel Collision Calculator</h1><p class="wuw-subtitle">Head-on impact / one-dimensional collision model</p></div>
-      <div class="wuw-meta"><span>VERSION <strong>2.01</strong></span><span class="wuw-status">STATUS <strong>STABLE</strong></span></div>
-    </div>
-  </header>
-  <nav class="wuw-nav" aria-label="Primary navigation"><div><a href="#calculator" aria-current="page">Calculator</a><a href="#details">Results detail</a><a href="#understand">Method</a><a href="#sources">Sources</a></div><span class="wuw-nav-divider" aria-hidden="true"></span><a href="https://mac1584.github.io/Delay_Calc/">Video Delay</a><a href="https://mac1584.github.io/tower-horizon/">Tower Horizon</a></nav>
+  <header class="site-header"><div class="site-bar">
+    <a class="brand" href="https://www.inwoodtech.com/"><span class="brand-mark" aria-hidden="true">IT</span><span>Inwood Tech<small>Web tools</small></span></a>
+    <nav class="tool-nav" aria-label="Web tools"><a href="#calculator" aria-current="page">Camel Collision</a><a href="https://mac1584.github.io/Delay_Calc/">Video Delay</a><a href="https://tower.inwoodtech.com/">Tower Horizon</a></nav>
+    <a class="site-return" href="https://www.inwoodtech.com/">Inwood Tech</a>
+  </div></header>
   <main>
-    <section class="intro wrap" aria-labelledby="page-title">
-      <div class="eyebrow"><span class="eyebrow-line"></span> ENGINEERING TOOLS <span class="version">COLLISION / HEAD-ON</span></div>
-      <h2 id="page-title">Explore a head-on collision</h2>
-      <p>Start with two adult dromedaries moving toward each other. Change any number to explore the physics behind a head-on impact.</p>
+    <noscript><p class="notice wrap">Enable JavaScript to use the calculator.</p></noscript><div class="page-heading wrap"><div><h1>Camel Collision Calculator</h1><p>Explore the physics of a head-on collision. Enter measurements in your preferred units.</p></div><div class="release-meta">v2.1 <span class="release-status">Stable</span></div></div>
+    <section class="description-panel wrap" aria-labelledby="describe-title">
+      <div class="description-head"><h2 id="describe-title">Describe your collision</h2><button id="example-button" type="button" class="text-button">Try an example</button></div>
+      <label class="description-label" for="collision-description">Enter a sentence with two masses, two speeds, and optional collision conditions.</label>
+      <form id="description-form" aria-label="Describe the collision"><textarea id="collision-description" rows="2" maxlength="600" placeholder="Two camels weighing 1,000 and 1,200 pounds, each traveling at 12 mph toward one another." aria-describedby="parse-status"></textarea><button type="submit" class="primary-button">Fill fields</button></form>
+      <p id="parse-status" class="parse-status" role="status">Optional. You can also edit the individual fields directly.</p>
     </section>
-
     <section class="workspace wrap" id="calculator" aria-label="Impact force calculator">
       <div class="controls-panel">
-        <div class="panel-heading"><div><span class="section-kicker"><svg class="utility-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14M7 3v4m6 1v4m-7 1v4"/></svg> 01 / INPUTS</span><h2>Build your collision</h2></div><button class="text-button" id="reset-button" type="button">Reset defaults</button></div>
-        <p class="direction-note"><span aria-hidden="true">→ ←</span> Both speeds are toward the point of impact.</p>
+        <div class="panel-heading"><h2>Collision setup</h2><button class="text-button" id="reset-button" type="button">Reset defaults</button></div>
+        <p class="direction-note">Enter a number with units, or use the metric units shown. Both speeds point toward impact.</p>
         <div class="object-grid">
-          <fieldset class="object-card"><legend><span class="object-index">A</span> Camel one <span class="motion-arrow" aria-hidden="true">→</span></legend>
-            <label for="mass-a">Mass <span>kg</span></label><input id="mass-a" name="massA" type="number" min="0.001" max="1000000000" step="any" inputmode="decimal" value="450" required>
-            <label for="speed-a">Speed toward impact <span>km/h</span></label><input id="speed-a" name="speedA" type="number" min="0" max="1000000" step="any" inputmode="decimal" value="5.8" required>
+          <fieldset class="object-card"><legend><span class="object-index">A</span> Camel A <span class="motion-arrow" aria-hidden="true">→</span></legend>
+            <label for="mass-a">Mass</label><input id="mass-a" name="massA" type="text" inputmode="text" value="450 kg" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="80" required aria-describedby="massA-conversion"><span class="conversion" id="massA-conversion">= 450 kg</span>
+            <label for="speed-a">Approach speed</label><input id="speed-a" name="speedA" type="text" inputmode="text" value="5.8 km/h" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="80" required aria-describedby="speedA-conversion"><span class="conversion" id="speedA-conversion">= 5.8 km/h</span>
           </fieldset>
-          <fieldset class="object-card"><legend><span class="object-index">B</span> Camel two <span class="motion-arrow left" aria-hidden="true">←</span></legend>
-            <label for="mass-b">Mass <span>kg</span></label><input id="mass-b" name="massB" type="number" min="0.001" max="1000000000" step="any" inputmode="decimal" value="550" required>
-            <label for="speed-b">Speed toward impact <span>km/h</span></label><input id="speed-b" name="speedB" type="number" min="0" max="1000000" step="any" inputmode="decimal" value="5.3" required>
+          <fieldset class="object-card"><legend><span class="object-index b">B</span> Camel B <span class="motion-arrow" aria-hidden="true">←</span></legend>
+            <label for="mass-b">Mass</label><input id="mass-b" name="massB" type="text" inputmode="text" value="550 kg" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="80" required aria-describedby="massB-conversion"><span class="conversion" id="massB-conversion">= 550 kg</span>
+            <label for="speed-b">Approach speed</label><input id="speed-b" name="speedB" type="text" inputmode="text" value="5.3 km/h" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="80" required aria-describedby="speedB-conversion"><span class="conversion" id="speedB-conversion">= 5.3 km/h</span>
           </fieldset>
         </div>
-        <div class="advanced-heading"><span class="section-kicker">COLLISION CONDITIONS</span><span class="hint">These change the force estimate</span></div>
+        <div class="advanced-heading"><h3>Collision conditions</h3></div>
         <div class="condition-grid">
-          <div class="field"><label for="restitution">Restitution <span>0–1</span></label><input id="restitution" name="restitution" type="number" min="0" max="1" step="0.01" inputmode="decimal" value="0.2" required><small>0 = no rebound; 1 = ideal elastic rebound</small></div>
-          <div class="field"><label for="duration">Impact duration <span>seconds</span></label><input id="duration" name="duration" type="number" min="0.000001" max="1000000" step="any" inputmode="decimal" value="0.15" required><small>Used for average force during contact</small></div>
-          <div class="field"><label for="deformation">Total compression <span>meters</span></label><input id="deformation" name="deformation" type="number" min="0.000001" max="1000000" step="any" inputmode="decimal" value="0.4" required><small>Combined deformation of both objects</small></div>
+          <div class="field"><label for="duration">Impact duration <span id="duration-origin">Default</span></label><input id="duration" name="duration" type="text" value="150 ms" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="80" required aria-describedby="duration-conversion"><span class="conversion" id="duration-conversion">= 0.15 s</span><small>Time in contact</small></div>
+          <div class="field"><label for="deformation">Total compression <span id="deformation-origin">Default</span></label><input id="deformation" name="deformation" type="text" value="40 cm" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="80" required aria-describedby="deformation-conversion"><span class="conversion" id="deformation-conversion">= 0.4 m</span><small>Combined deformation</small></div>
+          <div class="field restitution-field"><label for="restitution">Restitution (elasticity) <span id="restitution-origin">Default</span></label><input id="restitution" name="restitution" type="text" inputmode="decimal" value="0.2" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="80" required aria-describedby="restitution-conversion"><span class="conversion" id="restitution-conversion">= 0.2 (0–1)</span><label class="sr-only" for="restitution-slider">Adjust restitution</label><input id="restitution-slider" type="range" min="0" max="1" step="0.01" value="0.2"><div class="range-labels"><span>0 · No rebound</span><span>1 · Ideal elastic rebound</span></div></div>
         </div>
-        <p id="form-error" class="error" role="alert" hidden></p>
+        <details class="unit-help"><summary>Supported units and examples</summary><p>Mass: kg, g, lbs, oz, metric tonnes. Speed: km/h, mph, m/s, ft/s, knots. Duration: seconds, ms, µs. Compression: meters, cm, mm, inches, ft. Restitution: 0–1 or a percentage. Bare numbers use kg, km/h, seconds, meters, and a 0–1 ratio respectively.</p><p>For descriptions, enter Camel A first, then Camel B, or say “each” for a shared mass or speed. Label optional values, e.g., “contact duration 150 ms; total compression 40 cm; restitution 20%.” The local interpreter recognizes common phrasing, not unrestricted natural language.</p></details>
+        <p id="form-error" class="error" role="status" aria-live="polite"></p>
+        <p class="caution model-note">Simplified one-dimensional model. Not an injury-risk or safety assessment.</p>
       </div>
 
       <div class="results-panel" aria-labelledby="results-title">
-        <div class="results-top"><span class="section-kicker"><svg class="utility-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3v14h14M6 12l4-4 3 2 4-6"/></svg> 02 / RESULTS</span><span class="live-badge"><span></span> LIVE ESTIMATE</span></div>
-        <h2 id="results-title">The moment of impact</h2>
+        <div class="panel-heading"><h2 id="results-title">Impact estimate</h2><span class="live-badge"><span></span> Updates live</span></div>
+        <div class="hero-result"><div><span class="result-label">Average contact force</span><div class="result-number"><output id="force-duration">—</output><span>N</span></div><p><output id="force-lbf">—</output> lbf · On either camel over the entered contact time.</p></div><div class="equivalent"><strong><output id="weight-equivalent">—</output> t</strong><span>Equivalent weight on Earth</span></div></div>
         <div class="collision-visual">
           <div class="visual-track"><div class="moving-object"><span class="visual-label">CAMEL A</span><img class="camel-picture" src="camel.svg" alt="Line diagram of Camel A facing right" width="160" height="112"><span class="visual-velocity" id="visual-a">5.8 km/h →</span></div><div class="impact-symbol" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="m14 1 2 8 8-4-5 7 8 2-8 2 5 7-8-4-2 8-2-8-8 4 5-7-8-2 8-2-5-7 8 4z"/></svg></div><div class="moving-object right"><span class="visual-label">CAMEL B</span><img class="camel-picture mirror" src="camel.svg" alt="Line diagram of Camel B facing left" width="160" height="112"><span class="visual-velocity" id="visual-b">← 5.3 km/h</span></div></div>
           <div class="track-caption"><span>BEFORE IMPACT</span><span>HEAD-ON / ONE DIMENSION</span></div>
         </div>
-        <div class="hero-result"><div><span class="result-label">AVERAGE CONTACT FORCE <button class="info" type="button" aria-label="Average contact force equals impulse divided by contact time" title="Impulse divided by contact time">i</button></span><div class="result-number"><output id="force-duration">—</output><span>N</span></div><p>On either camel, over the entered impact duration.</p></div><span class="hero-glyph" aria-hidden="true">↔</span></div>
+        <div class="result-two"><div><span class="result-label">Closing speed</span><strong><output id="closing-speed">—</output> <small>km/h</small></strong><span class="result-detail"><output id="closing-mph">—</output> mph · Combined approach speed</span></div><div><span class="result-label">Compression estimate</span><strong><output id="force-distance">—</output> <small>N</small></strong><span class="result-detail"><output id="compression-lbf">—</output> lbf · Relative energy ÷ distance</span></div></div>
         <section class="force-comparison" aria-labelledby="comparison-title">
-          <h3 id="comparison-title">How large is that force?</h3>
-          <p>The current average is about the same force as the weight of <strong><output id="weight-equivalent">—</output> metric tonnes</strong> under Earth's standard gravity.</p>
-          <table>
-            <caption>Some large force benchmarks</caption>
-            <thead><tr><th scope="col">Force</th><th scope="col">Comparable weight on Earth</th></tr></thead>
-            <tbody>
-              <tr><td>9,807 N</td><td>A 1-tonne load</td></tr>
-              <tr><td>49,033 N</td><td>A 5-tonne load</td></tr>
-              <tr><td>98,067 N</td><td>A 10-tonne load</td></tr>
-            </tbody>
-          </table>
-          <p class="comparison-note">These compare force magnitudes. They do not imply that a collision is like holding up a load or predict injury.</p>
+          <div class="benchmark-head"><h3 id="comparison-title">Force magnitude comparison</h3><span id="benchmark-caption">—</span></div>
+          <meter id="force-meter" min="0" max="9806.65" value="0" aria-label="Average contact force compared with a weight benchmark"></meter><div class="range-labels"><span>0 N</span><span id="benchmark-max">9,807 N (1 t weight)</span></div>
+          <details><summary>Weight benchmarks</summary><p>These compare force magnitudes, not injury or the physical effects of holding a load.</p><table><caption>Earth-weight equivalents</caption><thead><tr><th scope="col">Force</th><th scope="col">Comparable weight on Earth</th></tr></thead><tbody><tr><td>9,807 N</td><td>A 1-tonne load</td></tr><tr><td>49,033 N</td><td>A 5-tonne load</td></tr><tr><td>98,067 N</td><td>A 10-tonne load</td></tr></tbody></table></details>
         </section>
-        <div class="result-two"><div><span class="result-label">CLOSING SPEED</span><strong><output id="closing-speed">—</output> <small>km/h</small></strong><span class="result-detail">Combined approach speed</span></div><div><span class="result-label">COMPRESSION ESTIMATE</span><strong><output id="force-distance">—</output> <small>N</small></strong><span class="result-detail">From relative energy ÷ distance</span></div></div>
         <div class="caution"><span class="caution-icon" aria-hidden="true">!</span><p><strong>Average is not peak.</strong> Peak force may be substantially higher than either average, depending on how force changes during contact. These two methods answer different questions and need not agree.</p></div>
-        <button id="copy-summary" class="copy-button" type="button">Copy shareable summary <span aria-hidden="true">↗</span></button><p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+        <div class="result-actions"><a href="#details">Momentum &amp; energy details ↓</a><button id="copy-summary" class="copy-button" type="button">Copy summary</button></div><p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
       </div>
     </section>
 
@@ -101,7 +93,7 @@
 
     <aside class="disclaimer wrap" aria-label="Safety note"><p>This calculator treats camels as point masses in a straight-line collision. Real impacts involve body shape, rotation, uneven contact, changing force, and complex impression and elastic behavior. Default masses are not a universal camel average. Do not use these numbers to assess injury risk, design protective equipment, or make safety decisions. Always consult a professional engineer.</p></aside>
   </main>
-  <section class="sources-section wrap" id="sources" aria-labelledby="sources-title"><div class="section-heading"><div><span class="section-kicker"><svg class="utility-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2h9l3 3v13H4zM12 2v4h4M7 9h6M7 12h6M7 15h4"/></svg> 05 / SOURCES</span><h2 id="sources-title">References</h2></div></div><div class="source-links"><a href="https://openstax.org/books/college-physics-2e/pages/8-5-inelastic-collisions-in-one-dimension" target="_blank" rel="noopener noreferrer">OpenStax · Collision physics ↗</a><a href="https://mechref.engr.illinois.edu/dyn/rec.html" target="_blank" rel="noopener noreferrer">Illinois Mechanics Reference · Impulse &amp; restitution ↗</a><a href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8" target="_blank" rel="noopener noreferrer">NIST · Force conversion ↗</a></div></section>
-  <footer class="wuw-footer wrap"><strong>Waypoint Utility Web</strong><span>Camel Collision Calculator · VERSION 2.01 · STATUS STABLE</span><span>Made for fun · Part of <a href="https://www.inwoodtech.com/" target="_blank" rel="noopener noreferrer">Inwood Tech</a></span></footer>
+  <section class="sources-section wrap" id="sources" aria-labelledby="sources-title"><div class="section-heading"><div><span class="section-kicker"><svg class="utility-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2h9l3 3v13H4zM12 2v4h4M7 9h6M7 12h6M7 15h4"/></svg> 05 / SOURCES</span><h2 id="sources-title">References</h2></div></div><div class="source-links"><a href="https://openstax.org/books/college-physics-2e/pages/8-5-inelastic-collisions-in-one-dimension" target="_blank" rel="noopener noreferrer">OpenStax · Collision physics</a><a href="https://mechref.engr.illinois.edu/dyn/rec.html" target="_blank" rel="noopener noreferrer">Illinois Mechanics Reference · Impulse &amp; restitution</a><a href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8" target="_blank" rel="noopener noreferrer">NIST · Force conversion</a></div></section>
+  <footer class="wuw-footer wrap"><strong>Inwood Tech · Web tools</strong><span>Camel Collision Calculator · VERSION 2.1 · STATUS STABLE</span><span>Made for fun · Part of <a href="https://www.inwoodtech.com/" target="_blank" rel="noopener noreferrer">Inwood Tech</a></span></footer>
 </body>
 </html>
